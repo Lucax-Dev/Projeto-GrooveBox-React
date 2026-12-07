@@ -1,0 +1,131 @@
+.playlists-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+.playlists-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.playlists-topbar h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.playlists-topbar p {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.playlists-criar-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.playlists-criar-form input {
+    min-width: 230px;
+}
+
+.playlist-detalhe-secao {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.playlist-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 22px 26px;
+    border-radius: 18px;
+}
+
+.playlist-banner-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.playlist-banner-icone {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: rgba(99, 102, 241, 0.2);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    color: #a5b4fc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.playlist-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #60a5fa;
+    font-weight: 700;
+}
+
+.playlist-banner h2 {
+    font-size: 1.4rem;
+    margin: 2px 0;
+}
+
+.playlist-banner p {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+}
+
+.playlist-banner-acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.playlist-add-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 540px;
+}
+
+.playlist-add-form select {
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .playlists-criar-form,
+    .playlist-add-form {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .playlists-criar-form input {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .playlist-banner {
+        padding: 18px;
+    }
+
+    .playlist-banner-acoes {
+        width: 100%;
+    }
+
+    .playlist-banner-acoes button {
+        flex: 1;
+    }
+}

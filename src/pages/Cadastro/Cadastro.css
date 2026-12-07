@@ -1,0 +1,66 @@
+.cadastro-container {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: var(--bg-app);
+}
+
+.cadastro-card {
+    position: relative;
+    z-index: 1;
+    border-radius: 22px;
+    padding: 38px 34px;
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cadastro-card h1 {
+    font-size: 1.9rem;
+    letter-spacing: -0.6px;
+    line-height: 1;
+}
+
+.cadastro-card h1 span {
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+.cadastro-card h1 strong {
+    color: #3b82f6;
+    font-weight: 800;
+}
+
+.cadastro-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+.cadastro-card button[type="submit"] {
+    margin-top: 6px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 480px) {
+    .cadastro-container {
+        padding: 16px;
+    }
+
+    .cadastro-card {
+        padding: 28px 22px;
+        border-radius: 18px;
+    }
+}

@@ -1,0 +1,124 @@
+.login-container {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: var(--bg-app);
+}
+
+.auth-glow {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(110px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.auth-glow-1 {
+    top: -100px;
+    left: 15%;
+    background: rgba(59, 130, 246, 0.22);
+}
+
+.auth-glow-2 {
+    bottom: -120px;
+    right: 15%;
+    background: rgba(99, 102, 241, 0.2);
+}
+
+.login-card {
+    position: relative;
+    z-index: 1;
+    border-radius: 22px;
+    padding: 38px 34px;
+    width: 100%;
+    max-width: 410px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.auth-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.auth-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.login-card h1 {
+    font-size: 1.9rem;
+    letter-spacing: -0.6px;
+    line-height: 1;
+}
+
+.login-card h1 span {
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+.login-card h1 strong {
+    color: #3b82f6;
+    font-weight: 800;
+}
+
+.auth-subtitulo {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+}
+
+.login-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+.login-card button[type="submit"] {
+    margin-top: 6px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+}
+
+.auth-rodape {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.auth-rodape a {
+    color: #60a5fa;
+    font-weight: 600;
+}
+
+.auth-rodape a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 16px;
+    }
+
+    .login-card {
+        padding: 28px 22px;
+        border-radius: 18px;
+    }
+}

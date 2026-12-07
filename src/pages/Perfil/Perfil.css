@@ -1,0 +1,105 @@
+.perfil-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 8px 0;
+}
+
+.perfil-card {
+    border-radius: 22px;
+    padding: 34px 32px;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.perfil-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.perfil-avatar-box {
+    position: relative;
+    margin-bottom: 4px;
+}
+
+.perfil-avatar-preview {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary);
+    box-shadow: 0 10px 26px rgba(59, 130, 246, 0.3);
+}
+
+.perfil-avatar-fallback {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: #ffffff;
+    font-size: 2.4rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 26px rgba(59, 130, 246, 0.3);
+}
+
+.perfil-role-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background-color: rgba(99, 102, 241, 0.18);
+    color: #a5b4fc;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.perfil-header h1 {
+    font-size: 1.55rem;
+    font-weight: 800;
+}
+
+.perfil-subtitulo {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.perfil-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+.perfil-card button[type="submit"] {
+    margin-top: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+}
+
+@media (max-width: 540px) {
+    .perfil-card {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .perfil-avatar-preview,
+    .perfil-avatar-fallback {
+        width: 88px;
+        height: 88px;
+    }
+}

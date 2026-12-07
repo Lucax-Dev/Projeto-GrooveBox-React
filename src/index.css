@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "./styles/global.css";
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #0d0f17;
+    color: #f1f5f9;
+    min-height: 100vh;
+    padding-bottom: 100px; /* Espaço para o Player fixo no rodapé */
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    background-color: #252a40;
+    color: #f1f5f9;
+}
+
+button:hover:not(:disabled) {
+    background-color: #323956;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+input,
+textarea {
+    font-family: inherit;
+    background-color: #131624;
+    border: 1px solid #2a304a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #f1f5f9;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #3b82f6;
+}
+
+.erro-msg {
+    background-color: rgba(239, 68, 68, 0.15);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+}
+
+.sucesso-msg {
+    background-color: rgba(34, 197, 94, 0.15);
+    border: 1px solid #22c55e;
+    color: #86efac;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+}

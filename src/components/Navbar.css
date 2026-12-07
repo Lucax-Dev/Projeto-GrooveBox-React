@@ -1,0 +1,181 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 28px;
+    background: rgba(19, 22, 36, 0.84);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    gap: 16px;
+}
+
+.navbar-esquerda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-menu-toggle {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    padding: 7px 9px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.navbar-logo-img {
+    height: 36px;
+    width: auto;
+    max-width: 175px;
+    object-fit: contain;
+    display: block;
+}
+
+.navbar-logo-texto {
+    font-size: 1.35rem;
+    letter-spacing: -0.5px;
+    line-height: 1;
+}
+
+.navbar-logo-texto span {
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+.navbar-logo-texto strong {
+    color: #3b82f6;
+    font-weight: 700;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-links a {
+    color: #94a3b8;
+    font-weight: 500;
+    font-size: 0.92rem;
+    padding: 7px 14px;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+}
+
+.navbar-links a:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.navbar-links a.ativo {
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(99, 102, 241, 0.2));
+    border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.navbar-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-perfil-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px 4px 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-weight: 500;
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    transition: all 0.2s ease;
+}
+
+.navbar-perfil-link:hover,
+.navbar-perfil-link.ativo {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: #ffffff;
+}
+
+.navbar-avatar-inicial {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.navbar-nome-usuario {
+    max-width: 130px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn-sair {
+    background-color: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: #f87171;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-sair:hover {
+    background-color: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+}
+
+/* Responsividade Mobile e Tablet */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 16px;
+    }
+
+    /* No mobile, os links principais ficam no MenuLateral gaveta */
+    .navbar-links {
+        display: none;
+    }
+
+    .navbar-nome-usuario {
+        max-width: 85px;
+    }
+
+    .btn-sair {
+        padding: 6px 11px;
+        font-size: 0.8rem;
+    }
+}

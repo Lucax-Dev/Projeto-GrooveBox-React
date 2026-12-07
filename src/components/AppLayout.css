@@ -1,0 +1,33 @@
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-corpo {
+    flex: 1;
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px 28px 112px;
+}
+
+.app-conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 960px) {
+    .app-corpo {
+        padding: 16px 18px 104px;
+        gap: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .app-corpo {
+        padding: 14px 12px 96px;
+    }
+}

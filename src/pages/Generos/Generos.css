@@ -1,0 +1,158 @@
+.generos-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+.generos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 22px 26px;
+    border-radius: 18px;
+}
+
+.generos-header-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.generos-header-icone {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: var(--gradient-primary);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 22px rgba(59, 130, 246, 0.32);
+}
+
+.generos-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #60a5fa;
+    font-weight: 700;
+}
+
+.generos-header h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 2px 0;
+}
+
+.generos-header p {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+}
+
+.novo-genero-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.novo-genero-form input {
+    min-width: 240px;
+}
+
+.generos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.genero-card {
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.genero-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+}
+
+.genero-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.genero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    flex-shrink: 0;
+}
+
+.genero-badge {
+    font-weight: 600;
+    font-size: 0.96rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.genero-acoes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.genero-edicao {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.genero-edicao input {
+    width: 100%;
+    padding: 8px 12px;
+}
+
+.genero-edicao-acoes {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.genero-edicao-acoes button {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .generos-header {
+        padding: 18px;
+    }
+
+    .novo-genero-form {
+        width: 100%;
+    }
+
+    .novo-genero-form input {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .generos-grid {
+        grid-template-columns: 1fr;
+    }
+}
