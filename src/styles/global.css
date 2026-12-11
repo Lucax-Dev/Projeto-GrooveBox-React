@@ -360,3 +360,34 @@ select:focus {
     background-color: rgba(239, 68, 68, 0.2);
     color: #fca5a5;
 }
+
+.estado-vazio-ilustrado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 44px 24px;
+}
+
+.estado-vazio-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    margin-bottom: 4px;
+}
+
+.estado-vazio-ilustrado h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.estado-vazio-ilustrado p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    max-width: 400px;
+}

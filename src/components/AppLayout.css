@@ -19,7 +19,7 @@
     min-width: 0;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
     .app-corpo {
         padding: 16px 18px 104px;
         gap: 0;

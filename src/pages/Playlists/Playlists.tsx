@@ -1,6 +1,8 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { listarMusicas } from "../../api/musica";
+import cjPensativo from "../../assets/Cj-pensativo.webp";
+import searchIcon from "../../assets/search.svg";
 import { IconMusic, IconPause, IconPlay, IconPlus, IconTrash } from "../../components/Icons";
 import { usePlayer } from "../../contexts/PlayerContext";
 import type { Musica } from "../../types/musica";
@@ -24,10 +26,23 @@ export default function Playlists() {
 
     const [todasMusicas, setTodasMusicas] = useState<Musica[]>([]);
     const [nomeNovaPlaylist, setNomeNovaPlaylist] = useState("");
-    const [musicaParaAdicionar, setMusicaParaAdicionar] = useState<string>("");
+    const [buscaCatalogo, setBuscaCatalogo] = useState("");
+    const [seletorAberto, setSeletorAberto] = useState(false);
+
+    const seletorRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
         listarMusicas().then(setTodasMusicas).catch(console.error);
+    }, []);
+
+    useEffect(() => {
+        function handleClickFora(e: MouseEvent) {
+            if (seletorRef.current && !seletorRef.current.contains(e.target as Node)) {
+                setSeletorAberto(false);
+            }
+        }
+        document.addEventListener("mousedown", handleClickFora);
+        return () => document.removeEventListener("mousedown", handleClickFora);
     }, []);
 
     const playlistAtiva =
@@ -37,19 +52,26 @@ export default function Playlists() {
         ? todasMusicas.filter((m) => playlistAtiva.idsMusicas.includes(m.idMusica))
         : [];
 
+    const musicasDisponiveis = playlistAtiva
+        ? todasMusicas
+              .filter((m) => !playlistAtiva.idsMusicas.includes(m.idMusica))
+              .filter((m) => {
+                  const termo = buscaCatalogo.trim().toLowerCase();
+                  if (!termo) return true;
+                  return (
+                      m.titulo.toLowerCase().includes(termo) ||
+                      m.artista.toLowerCase().includes(termo) ||
+                      (m.album && m.album.toLowerCase().includes(termo))
+                  );
+              })
+        : [];
+
     function handleCriar(e: FormEvent) {
         e.preventDefault();
         if (!nomeNovaPlaylist.trim()) return;
         const criada = criarPlaylist(nomeNovaPlaylist);
         setNomeNovaPlaylist("");
         setSearchParams({ id: criada.id });
-    }
-
-    function handleAdicionarFaixa(e: FormEvent) {
-        e.preventDefault();
-        if (!playlistAtiva || !musicaParaAdicionar) return;
-        adicionarMusicaPlaylist(playlistAtiva.id, Number(musicaParaAdicionar));
-        setMusicaParaAdicionar("");
     }
 
     function formatarDuracao(segundos: number): string {
@@ -81,8 +103,14 @@ export default function Playlists() {
             </div>
 
             {playlists.length === 0 ? (
-                <div className="estado-vazio">
-                    Você ainda não criou nenhuma playlist. Use o campo acima para criar a primeira!
+                <div className="estado-vazio estado-vazio-ilustrado">
+                    <img
+                        src={cjPensativo}
+                        alt="Nenhuma playlist criada"
+                        className="estado-vazio-img"
+                    />
+                    <h3>Você ainda não criou nenhuma playlist</h3>
+                    <p>Use o campo acima para criar sua primeira coleção personalizada.</p>
                 </div>
             ) : (
                 <>
@@ -140,29 +168,103 @@ export default function Playlists() {
                                 </div>
                             </div>
 
-                            <form onSubmit={handleAdicionarFaixa} className="playlist-add-form">
-                                <select
-                                    value={musicaParaAdicionar}
-                                    onChange={(e) => setMusicaParaAdicionar(e.target.value)}
+                            {/* Seletor estilizado tipo Spotify */}
+                            <div className="spotify-picker-wrapper" ref={seletorRef}>
+                                <div
+                                    className={`spotify-picker-input-box ${seletorAberto ? "aberto" : ""}`}
+                                    onClick={() => setSeletorAberto(true)}
                                 >
-                                    <option value="">Adicionar música do catálogo...</option>
-                                    {todasMusicas
-                                        .filter((m) => !playlistAtiva.idsMusicas.includes(m.idMusica))
-                                        .map((m) => (
-                                            <option key={m.idMusica} value={m.idMusica}>
-                                                {m.titulo} — {m.artista}
-                                            </option>
-                                        ))}
-                                </select>
-                                <button type="submit" className="btn-primario" disabled={!musicaParaAdicionar}>
-                                    <IconPlus size={16} />
-                                    <span>Adicionar</span>
-                                </button>
-                            </form>
+                                    <img
+                                        src={searchIcon}
+                                        alt=""
+                                        aria-hidden="true"
+                                        className="spotify-picker-lupa"
+                                    />
+                                    <input
+                                        type="text"
+                                        placeholder="Buscar música ou artista para adicionar à playlist..."
+                                        value={buscaCatalogo}
+                                        onFocus={() => setSeletorAberto(true)}
+                                        onChange={(e) => {
+                                            setBuscaCatalogo(e.target.value);
+                                            setSeletorAberto(true);
+                                        }}
+                                    />
+                                    {buscaCatalogo && (
+                                        <button
+                                            type="button"
+                                            className="spotify-picker-limpar"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                setBuscaCatalogo("");
+                                            }}
+                                            title="Limpar busca"
+                                        >
+                                            ×
+                                        </button>
+                                    )}
+                                </div>
+
+                                {seletorAberto && (
+                                    <div className="spotify-picker-dropdown">
+                                        {musicasDisponiveis.length === 0 ? (
+                                            <div className="spotify-picker-vazio">
+                                                Nenhuma música disponível encontrada.
+                                            </div>
+                                        ) : (
+                                            musicasDisponiveis.map((musica) => (
+                                                <div
+                                                    key={musica.idMusica}
+                                                    className="spotify-picker-item"
+                                                >
+                                                    <div className="spotify-picker-item-info">
+                                                        <img
+                                                            src={musica.imagemCapa || ""}
+                                                            alt={musica.titulo}
+                                                            className="spotify-picker-capa"
+                                                        />
+                                                        <div className="spotify-picker-textos">
+                                                            <strong>{musica.titulo}</strong>
+                                                            <span>
+                                                                {musica.artista}
+                                                                {musica.album ? ` • ${musica.album}` : ""}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="spotify-picker-item-acoes">
+                                                        <span className="spotify-picker-duracao">
+                                                            {formatarDuracao(musica.duracao)}
+                                                        </span>
+                                                        <button
+                                                            type="button"
+                                                            className="spotify-picker-btn-add"
+                                                            onClick={() =>
+                                                                adicionarMusicaPlaylist(
+                                                                    playlistAtiva.id,
+                                                                    musica.idMusica
+                                                                )
+                                                            }
+                                                        >
+                                                            Adicionar
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            ))
+                                        )}
+                                    </div>
+                                )}
+                            </div>
 
                             {musicasDaPlaylist.length === 0 ? (
-                                <div className="estado-vazio">
-                                    Nenhuma faixa adicionada nesta playlist ainda.
+                                <div className="estado-vazio estado-vazio-ilustrado">
+                                    <img
+                                        src={cjPensativo}
+                                        alt="Playlist vazia"
+                                        className="estado-vazio-img"
+                                    />
+                                    <h3>Nenhuma faixa adicionada nesta playlist</h3>
+                                    <p>Use a barra de busca acima para encontrar e adicionar faixas do catálogo.</p>
                                 </div>
                             ) : (
                                 <div className="musicas-grid">

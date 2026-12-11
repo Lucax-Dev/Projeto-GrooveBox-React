@@ -6,8 +6,8 @@ import Player from "./Player";
 import "./AppLayout.css";
 
 export default function AppLayout({ children }: { children: ReactNode }) {
-    const [ehMobile, setEhMobile] = useState(() => window.innerWidth <= 960);
-    const [menuAberto, setMenuAberto] = useState(() => window.innerWidth > 960);
+   const [ehMobile, setEhMobile] = useState(() => window.innerWidth <= 1024);
+const [menuAberto, setMenuAberto] = useState(() => window.innerWidth > 1024);
 
     useEffect(() => {
         function handleResize() {

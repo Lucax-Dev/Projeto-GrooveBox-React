@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login } from "../../api/auth";
+import bgLogin from "../../assets/bg-login.jpg";
 import logoGrooveBox from "../../assets/logo-grooveBox-tema.svg";
 import { salvarSessao } from "../../services/sessaoService";
 import "./Login.css";
@@ -31,16 +32,17 @@ export default function Login() {
 
     return (
         <div className="login-container">
+            <div
+                className="auth-bg-image"
+                style={{ backgroundImage: `url(${bgLogin})` }}
+            />
+            <div className="auth-bg-overlay" />
             <div className="auth-glow auth-glow-1" />
             <div className="auth-glow auth-glow-2" />
 
             <form className="login-card glass-panel" onSubmit={handleSubmit}>
                 <div className="auth-brand">
                     <img src={logoGrooveBox} alt="GrooveBox" className="auth-logo" />
-                    <h1>
-                        <span>groove</span>
-                        <strong>Box</strong>
-                    </h1>
                     <p className="auth-subtitulo">Entre para ouvir suas faixas favoritas</p>
                 </div>
 

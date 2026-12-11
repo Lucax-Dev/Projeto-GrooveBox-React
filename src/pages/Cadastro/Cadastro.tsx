@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { cadastrarUsuario } from "../../api/usuario";
+import bgCadastro from "../../assets/bg-cadastro.avif";
 import logoGrooveBox from "../../assets/logo-grooveBox-tema.svg";
 import "./Cadastro.css";
 
@@ -39,16 +40,17 @@ export default function Cadastro() {
 
     return (
         <div className="cadastro-container">
+            <div
+                className="auth-bg-image"
+                style={{ backgroundImage: `url(${bgCadastro})` }}
+            />
+            <div className="auth-bg-overlay" />
             <div className="auth-glow auth-glow-1" />
             <div className="auth-glow auth-glow-2" />
 
             <form className="cadastro-card glass-panel" onSubmit={handleSubmit}>
                 <div className="auth-brand">
                     <img src={logoGrooveBox} alt="GrooveBox" className="auth-logo" />
-                    <h1>
-                        <span>groove</span>
-                        <strong>Box</strong>
-                    </h1>
                     <p className="auth-subtitulo">Crie sua conta gratuita e monte suas playlists</p>
                 </div>
 

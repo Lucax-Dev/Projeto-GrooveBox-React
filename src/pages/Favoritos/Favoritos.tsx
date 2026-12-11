@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { listarGeneros } from "../../api/genero";
 import { listarMeusFavoritos, removerFavorito } from "../../api/usuario";
+import cjDormindo from "../../assets/cj-dormindo.webp";
 import { IconHeart, IconPause, IconPlay } from "../../components/Icons";
 import { usePlayer } from "../../contexts/PlayerContext";
 import type { Genero } from "../../types/genero";
@@ -17,6 +18,16 @@ export default function Favoritos() {
 
     useEffect(() => {
         carregarDados();
+
+        function sincronizarFavoritos() {
+            listarMeusFavoritos()
+                .then(setFavoritos)
+                .catch(console.error);
+        }
+
+        window.addEventListener("favoritosAtualizados", sincronizarFavoritos);
+        return () =>
+            window.removeEventListener("favoritosAtualizados", sincronizarFavoritos);
     }, []);
 
     async function carregarDados() {
@@ -106,7 +117,15 @@ export default function Favoritos() {
             {carregando ? (
                 <div className="estado-vazio">Carregando favoritos...</div>
             ) : favoritosFiltrados.length === 0 ? (
-                <div className="estado-vazio">Nenhuma música favoritada encontrada.</div>
+                <div className="estado-vazio estado-vazio-ilustrado">
+                    <img
+                        src={cjDormindo}
+                        alt="Nenhuma música favoritada"
+                        className="estado-vazio-img"
+                    />
+                    <h3>Nenhuma música favoritada encontrada</h3>
+                    <p>Explore o catálogo e clique no coração para salvar suas faixas favoritas aqui.</p>
+                </div>
             ) : (
                 <div className="musicas-grid">
                     {favoritosFiltrados.map((musica) => {

@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { usePlayer } from "../contexts/PlayerContext";
 import {
+    adicionarFavorito,
+    listarMeusFavoritos,
+    removerFavorito
+} from "../api/usuario";
+import { usePlayer } from "../contexts/PlayerContext";
+import { obterUsuario } from "../services/sessaoService";
+import {
+    IconHeart,
     IconNext,
     IconPause,
     IconPlay,
@@ -32,9 +39,14 @@ export default function ModalLetra() {
         fecharLetra
     } = usePlayer();
 
+    const usuario = obterUsuario();
+    const ehAdmin = usuario?.tipoUsuario === "Admin";
+
     const letraRef = useRef<HTMLPreElement | null>(null);
     const [mouseSobreLetra, setMouseSobreLetra] = useState(false);
     const [abaMobile, setAbaMobile] = useState<"capa" | "letra">("capa");
+    const [idsFavoritos, setIdsFavoritos] = useState<number[]>([]);
+    const [salvandoFavorito, setSalvandoFavorito] = useState(false);
 
     const estaCarregada = musicaAtual?.idMusica === musicaModalLetra?.idMusica;
     const estaTocandoEsta = tocando && estaCarregada;
@@ -42,6 +54,17 @@ export default function ModalLetra() {
         estaCarregada && duracaoAudio > 0
             ? duracaoAudio
             : musicaModalLetra?.duracao ?? 0;
+
+    // Carrega os favoritos do usuário sempre que o modal abre
+    useEffect(() => {
+        if (!musicaModalLetra || ehAdmin || !usuario) return;
+
+        listarMeusFavoritos()
+            .then((favoritos) =>
+                setIdsFavoritos(favoritos.map((m) => m.idMusica))
+            )
+            .catch(console.error);
+    }, [musicaModalLetra?.idMusica, ehAdmin]);
 
     // Volta a letra ao topo e reseta para capa ao trocar de música
     useEffect(() => {
@@ -54,7 +77,12 @@ export default function ModalLetra() {
     // Rola a letra proporcionalmente ao progresso da música
     useEffect(() => {
         const container = letraRef.current;
-        if (!container || !estaTocandoEsta || mouseSobreLetra || duracaoTotal <= 0) {
+        if (
+            !container ||
+            !estaTocandoEsta ||
+            mouseSobreLetra ||
+            duracaoTotal <= 0
+        ) {
             return;
         }
 
@@ -71,6 +99,29 @@ export default function ModalLetra() {
     if (!musicaModalLetra) return null;
 
     const temFila = fila.length > 1;
+    const curtida = idsFavoritos.includes(musicaModalLetra.idMusica);
+
+    async function handleAlternarFavoritoModal() {
+        if (!musicaModalLetra || salvandoFavorito) return;
+        const idMusica = musicaModalLetra.idMusica;
+        const jaEhFavorito = idsFavoritos.includes(idMusica);
+
+        try {
+            setSalvandoFavorito(true);
+            if (jaEhFavorito) {
+                await removerFavorito(idMusica);
+                setIdsFavoritos((prev) => prev.filter((id) => id !== idMusica));
+            } else {
+                await adicionarFavorito(idMusica);
+                setIdsFavoritos((prev) => [...prev, idMusica]);
+            }
+            window.dispatchEvent(new Event("favoritosAtualizados"));
+        } catch (error) {
+            console.error("Erro ao atualizar favorito:", error);
+        } finally {
+            setSalvandoFavorito(false);
+        }
+    }
 
     function formatarDuracao(segundos: number): string {
         if (!segundos || Number.isNaN(segundos)) return "00:00";
@@ -94,7 +145,6 @@ export default function ModalLetra() {
                 <div className="modal-letra-gradiente" />
 
                 <div className="modal-letra-conteudo">
-                    {/* Topo estilo Spotify: botão minimizar à esquerda e contexto no centro */}
                     <header className="spotify-sheet-topbar">
                         <button
                             type="button"
@@ -103,19 +153,29 @@ export default function ModalLetra() {
                             title="Minimizar player"
                             aria-label="Minimizar player"
                         >
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                            <svg
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.4"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
                                 <polyline points="6 9 12 15 18 9" />
                             </svg>
                         </button>
 
                         <div className="spotify-sheet-contexto">
-                            <span className="spotify-sheet-label">TOCANDO DO CATÁLOGO</span>
+                            <span className="spotify-sheet-label">
+                                TOCANDO DO CATÁLOGO
+                            </span>
                             <strong className="spotify-sheet-album">
                                 {musicaModalLetra.album || "GrooveBox"}
                             </strong>
                         </div>
 
-                        {/* Seletor rápido Capa / Letra no Mobile */}
                         <div className="spotify-mobile-tabs">
                             <button
                                 type="button"
@@ -134,7 +194,6 @@ export default function ModalLetra() {
                         </div>
                     </header>
 
-                    {/* Corpo principal: Capa grande à esquerda + Letra à direita no desktop */}
                     <div className={`spotify-sheet-main modo-${abaMobile}`}>
                         <div className="spotify-capa-section">
                             <div className="spotify-capa-destaque">
@@ -145,15 +204,60 @@ export default function ModalLetra() {
                             </div>
 
                             <div className="spotify-meta-info">
-                                <div className="spotify-meta-textos">
-                                    <h2>{musicaModalLetra.titulo}</h2>
-                                    <p>
-                                        {musicaModalLetra.artista}
-                                        {musicaModalLetra.dataLancamento
-                                            ? ` • ${musicaModalLetra.dataLancamento.slice(0, 4)}`
-                                            : ""}
-                                    </p>
+                                <div
+                                    className="spotify-meta-header-row"
+                                    style={{
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "space-between",
+                                        gap: "12px"
+                                    }}
+                                >
+                                    <div className="spotify-meta-textos">
+                                        <h2>{musicaModalLetra.titulo}</h2>
+                                        <p>
+                                            {musicaModalLetra.artista}
+                                            {musicaModalLetra.dataLancamento
+                                                ? ` • ${musicaModalLetra.dataLancamento.slice(0, 4)}`
+                                                : ""}
+                                        </p>
+                                    </div>
+
+                                    {!ehAdmin && (
+                                        <button
+                                            type="button"
+                                            className={`btn-icone ${curtida ? "favorito-ativo" : ""}`}
+                                            disabled={salvandoFavorito}
+                                            title={
+                                                curtida
+                                                    ? "Remover dos favoritos"
+                                                    : "Favoritar música"
+                                            }
+                                            onClick={handleAlternarFavoritoModal}
+                                            style={{
+                                                width: "42px",
+                                                height: "42px",
+                                                borderRadius: "50%",
+                                                flexShrink: 0,
+                                                background: curtida
+                                                    ? "rgba(59, 130, 246, 0.2)"
+                                                    : "rgba(255, 255, 255, 0.08)",
+                                                border: curtida
+                                                    ? "1px solid rgba(99, 102, 241, 0.5)"
+                                                    : "1px solid rgba(255, 255, 255, 0.14)",
+                                                color: curtida
+                                                    ? "#60a5fa"
+                                                    : "#cbd5e1"
+                                            }}
+                                        >
+                                            <IconHeart
+                                                size={20}
+                                                filled={curtida}
+                                            />
+                                        </button>
+                                    )}
                                 </div>
+
                                 <div className="musica-generos">
                                     {musicaModalLetra.generos.map((g) => (
                                         <span key={g.idGenero}>{g.nome}</span>
@@ -170,12 +274,12 @@ export default function ModalLetra() {
                                 onMouseEnter={() => setMouseSobreLetra(true)}
                                 onMouseLeave={() => setMouseSobreLetra(false)}
                             >
-                                {musicaModalLetra.letra || "Letra não disponível para esta faixa."}
+                                {musicaModalLetra.letra ||
+                                    "Letra não disponível para esta faixa."}
                             </pre>
                         </div>
                     </div>
 
-                    {/* Controles estilo Spotify no rodapé */}
                     <div className="spotify-controles-footer">
                         <div className="spotify-progresso">
                             <input
@@ -185,11 +289,21 @@ export default function ModalLetra() {
                                 step={0.1}
                                 value={estaCarregada ? tempoAtual : 0}
                                 disabled={!estaCarregada}
-                                onChange={(e) => solicitarSeek(Number(e.target.value))}
+                                onChange={(e) =>
+                                    solicitarSeek(Number(e.target.value))
+                                }
                             />
                             <div className="spotify-tempos">
-                                <span>{formatarDuracao(estaCarregada ? Math.floor(tempoAtual) : 0)}</span>
-                                <span>{formatarDuracao(Math.floor(duracaoTotal))}</span>
+                                <span>
+                                    {formatarDuracao(
+                                        estaCarregada
+                                            ? Math.floor(tempoAtual)
+                                            : 0
+                                    )}
+                                </span>
+                                <span>
+                                    {formatarDuracao(Math.floor(duracaoTotal))}
+                                </span>
                             </div>
                         </div>
 
@@ -198,7 +312,11 @@ export default function ModalLetra() {
                                 type="button"
                                 className={`btn-spotify-secundario ${aleatorio ? "ativo" : ""}`}
                                 onClick={alternarAleatorio}
-                                title={aleatorio ? "Aleatório ativado" : "Ativar aleatório"}
+                                title={
+                                    aleatorio
+                                        ? "Aleatório ativado"
+                                        : "Ativar aleatório"
+                                }
                             >
                                 <IconShuffle size={20} />
                             </button>
@@ -219,7 +337,11 @@ export default function ModalLetra() {
                                 onClick={() => tocarMusica(musicaModalLetra)}
                                 title={estaTocandoEsta ? "Pausar" : "Tocar"}
                             >
-                                {estaTocandoEsta ? <IconPause size={26} /> : <IconPlay size={26} />}
+                                {estaTocandoEsta ? (
+                                    <IconPause size={26} />
+                                ) : (
+                                    <IconPlay size={26} />
+                                )}
                             </button>
 
                             <button
@@ -236,7 +358,11 @@ export default function ModalLetra() {
                                 type="button"
                                 className={`btn-spotify-secundario ${repetir ? "ativo" : ""}`}
                                 onClick={alternarRepetir}
-                                title={repetir ? "Repetição ativada" : "Repetir faixa"}
+                                title={
+                                    repetir
+                                        ? "Repetição ativada"
+                                        : "Repetir faixa"
+                                }
                             >
                                 <IconRepeat size={20} />
                             </button>
@@ -250,7 +376,9 @@ export default function ModalLetra() {
                                 max={1}
                                 step={0.05}
                                 value={volume}
-                                onChange={(e) => alterarVolume(Number(e.target.value))}
+                                onChange={(e) =>
+                                    alterarVolume(Number(e.target.value))
+                                }
                             />
                         </div>
                     </div>

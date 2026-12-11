@@ -3,6 +3,8 @@ import { useSearchParams } from "react-router-dom";
 import { atualizarMusica, buscarMusicasPorGenero, buscarMusicasPorTermo, cadastrarMusica, excluirMusica, listarMusicas } from "../../api/musica";
 import { listarGeneros } from "../../api/genero";
 import { adicionarFavorito, listarMeusFavoritos, removerFavorito } from "../../api/usuario";
+import searchIcon from "../../assets/search.svg";
+import noMusicNoLife from "../../assets/no-music-no-life.jpg";
 import {
     IconEdit,
     IconHeart,
@@ -277,36 +279,61 @@ export default function Home() {
                 </div>
             )}
 
-            {/* Barra superior com Busca e Ação Admin */}
-            <div className="home-topbar">
-                <form onSubmit={handleBuscar} className="busca-form">
-                    <div className="busca-input-wrapper">
-                        <IconSearch size={17} />
-                        <input
-                            type="text"
-                            placeholder="Buscar música, artista ou álbum..."
-                            value={termoBusca}
-                            onChange={(e) => setTermoBusca(e.target.value)}
-                        />
+            {/* Banner Principal Unificado com imagem no-music-no-life.jpg */}
+            <div
+                className="home-hero-banner"
+                style={{ backgroundImage: `url(${noMusicNoLife})` }}
+            >
+                <div className="home-hero-overlay" />
+                <div className="home-hero-conteudo">
+                    <div className="home-hero-textos">
+                        <span className="home-hero-tag">
+                            {ehAdmin ? "ADMINISTRAÇÃO" : "CATÁLOGO DE MÚSICAS"}
+                        </span>
+                        <h1>Catálogo de Músicas</h1>
+                        <p>
+                            {ehAdmin
+                                ? `Gerencie as faixas cadastradas no sistema • ${musicas.length} faixas`
+                                : `Explore as melhores batidas, artistas e gêneros • ${musicas.length} faixas`}
+                        </p>
                     </div>
-                    <button type="submit" className="btn-primario">
-                        Buscar
-                    </button>
-                </form>
 
-                {ehAdmin && (
-                    <button
-                        type="button"
-                        className="btn-primario"
-                        onClick={abrirModalNovaMusica}
-                    >
-                        <IconPlus size={17} />
-                        <span>Nova Música</span>
-                    </button>
-                )}
+                    <div className="home-hero-acoes">
+                        <form onSubmit={handleBuscar} className="busca-form">
+                            <div className="busca-input-wrapper">
+                                <img
+                                    src={searchIcon}
+                                    alt=""
+                                    aria-hidden="true"
+                                    className="busca-icone-svg"
+                                />
+                                <input
+                                    type="text"
+                                    placeholder="Buscar música, artista ou álbum..."
+                                    value={termoBusca}
+                                    onChange={(e) => setTermoBusca(e.target.value)}
+                                />
+                            </div>
+                            <button type="submit" className="btn-primario">
+                                Buscar
+                            </button>
+                        </form>
+
+                        {ehAdmin && (
+                            <button
+                                type="button"
+                                className="btn-primario btn-adicionar-musica"
+                                onClick={abrirModalNovaMusica}
+                            >
+                                <IconPlus size={17} />
+                                <span>Nova Música</span>
+                            </button>
+                        )}
+                    </div>
+                </div>
             </div>
 
-            {/* Banner Destaques (Visão Usuário Comum) */}
+            {/* Banner Destaques (Visão Usuário Comum - aparece abaixo do hero se houver destaque) */}
             {!ehAdmin && musicaDestaque && (
                 <section className="banner-destaque glass-panel">
                     <div
@@ -366,16 +393,6 @@ export default function Home() {
                         </div>
                     </div>
                 </section>
-            )}
-
-            {/* Título Admin */}
-            {ehAdmin && (
-                <div className="catalogo-header">
-                    <div>
-                        <h1>Catálogo de Músicas</h1>
-                        <p>{musicas.length} faixas cadastradas no sistema</p>
-                    </div>
-                </div>
             )}
 
             {/* Pílulas de Filtro por Gênero */}

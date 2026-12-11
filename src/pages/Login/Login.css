@@ -9,6 +9,28 @@
     background-color: var(--bg-app);
 }
 
+.auth-bg-image {
+    position: absolute;
+    inset: -20px;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.28;
+    filter: blur(4px) saturate(1.15);
+    z-index: 0;
+    transform: scale(1.03);
+}
+
+.auth-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        rgba(13, 15, 23, 0.55) 0%,
+        rgba(13, 15, 23, 0.92) 85%
+    );
+    z-index: 0;
+}
+
 .auth-glow {
     position: absolute;
     width: 380px;
@@ -41,7 +63,9 @@
     display: flex;
     flex-direction: column;
     gap: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(20, 23, 38, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
 }
 
 .auth-brand {
@@ -54,25 +78,11 @@
 }
 
 .auth-logo {
-    width: 48px;
-    height: 48px;
+    height: 46px;
+    width: auto;
+    max-width: 220px;
     object-fit: contain;
-}
-
-.login-card h1 {
-    font-size: 1.9rem;
-    letter-spacing: -0.6px;
-    line-height: 1;
-}
-
-.login-card h1 span {
-    color: #cbd5e1;
-    font-weight: 400;
-}
-
-.login-card h1 strong {
-    color: #3b82f6;
-    font-weight: 800;
+    margin-bottom: 4px;
 }
 
 .auth-subtitulo {

@@ -154,7 +154,7 @@
     display: none;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
     .sidebar-backdrop {
         display: block;
         position: fixed;
@@ -162,23 +162,26 @@
         background: rgba(5, 7, 15, 0.72);
         backdrop-filter: blur(5px);
         -webkit-backdrop-filter: blur(5px);
-        z-index: 80;
+        z-index: 1040;
     }
 
     .sidebar {
-        position: fixed;
-        top: 0;
+        position: fixed !important;
+        top: 64px;
         left: 0;
         bottom: 0;
         width: 280px;
         max-width: 82vw;
-        height: 100dvh;
+        height: calc(100dvh - 64px);
         padding: 16px 16px 96px;
-        background: rgba(13, 15, 23, 0.96);
-        border-right: 1px solid rgba(255, 255, 255, 0.08);
-        z-index: 90;
+        background: rgba(13, 15, 23, 0.97);
+        backdrop-filter: blur(18px);
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.65);
+        z-index: 1050;
         transform: translateX(-105%);
         transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        overflow-y: auto;
     }
 
     .sidebar.aberta {
